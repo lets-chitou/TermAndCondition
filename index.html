@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
 
 <head>
-    <title>使用條款與條件</title>
+    <title>使用條款與條件 Terms and Conditions</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
         /* 全局樣式 */
@@ -109,161 +109,306 @@
                 font-size: 20px;
             }
         }
+
+        /* 語言切換：純 CSS :target，不依賴 JavaScript（與隱私權政策同做法）。
+           App 內以 WebView 開啟，WebView 的 javaScriptEnabled 預設為 false，
+           靠 JS 切換會失效，所以用錨點 + :target 實作。 */
+        .lang_switch {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .lang_switch a {
+            border: 1px solid #007bff;
+            border-radius: 20px;
+            padding: 6px 18px;
+            font-size: 14px;
+        }
+
+        .lang_switch a:hover {
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        pre.attribution {
+            background: #f1f3f5;
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        #en_terms { display: none; }
+        #zh_terms { display: block; }
+        #en_terms:target { display: block; }
+        #en_terms:target ~ #zh_terms { display: none; }
+        #zh_terms:target { display: block; }
     </style>
 </head>
 
 <body>
 
+    <nav class="lang_switch">
+        <a href="#zh_terms">繁體中文</a>
+        <a href="#en_terms">English</a>
+    </nav>
+
+<section id="en_terms" lang="en">
+
+    <h2>Terms and Conditions</h2>
+    <h5>Last updated: 19 December 2026</h5>
+
+    <p>These Terms and Conditions (the "Terms") are an agreement between you and <strong>lets.chitou@gmail.com</strong> ("Lets.chitou", "we") governing your use of the speed camera and road condition alert app 測速寶島 (SpeedCam Dashboard) and the related services (together, the "Service"). Please read them before you use the Service.</p>
+
+    <h3>1. Acceptance</h3>
+    <p>By accessing or using the Service in any way, you agree to be bound by these Terms. If you do not agree, do not use the Service. The Service has no account, registration or login, so using the Service is how you accept these Terms.</p>
+
+    <h3>2. What the Service does</h3>
+    <p>Using your precise location, the Service alerts you to speed cameras, section (average-speed) enforcement, technology enforcement and live road events ahead, by voice and on screen. It offers a floating speedometer on the phone and a map screen on Android Auto head units. It is an aid for drivers and nothing more.</p>
+
+    <h3>3. Driving safety</h3>
+    <ul>
+        <li>You must always obey the actual road signs, traffic signals, speed limits and traffic laws. What the Service shows or says never replaces them.</li>
+        <li>You are solely responsible for driving safely. Do not operate or look at your phone while driving. Set up the Service before you start, or have a passenger operate it.</li>
+        <li>The Service does not remove or reduce your duty to drive within the speed limit. Receiving no alert is not permission to speed, and we are not responsible for any fine, penalty or demerit point you receive.</li>
+    </ul>
+
+    <h3>4. Data accuracy, missed alerts and false alerts</h3>
+    <ul>
+        <li>The speed camera and section locations come from government open data and are built into the app. They may be wrong, out of date or incomplete, and may differ from what is actually enforced on the road. The data version is shown at the bottom of the side menu.</li>
+        <li>Live road events are downloaded from a third-party source and may be delayed, missing or wrong.</li>
+        <li>The Service relies on GPS and other location signals and on judgements such as which road you are on, whether you are on an elevated road or the road below it, and which direction you travel. These can be wrong, and the app may miss an alert (a missed alert), warn you where there is nothing (a false alert), or warn at the wrong time or place.</li>
+        <li>We do not guarantee that the Service is accurate, complete, timely or uninterrupted. We are not liable for any loss caused by a missed alert, a false alert, or relying on or acting on the Service's content. This does not affect any right you have that cannot be excluded by law.</li>
+    </ul>
+
+    <h3>5. Android Auto and the floating window</h3>
+    <ul>
+        <li>On Android Auto the Service shows its screen on your car's display. It is subject to the display limits, driving restrictions and rules of Android Auto and your vehicle. The car screen may be slow, interrupted or unavailable.</li>
+        <li>The floating speedometer draws over other apps on your phone and needs the "display over other apps" permission, which you can turn off at any time in system settings. It can block other screens or interact with other apps' interfaces. Use it only when it is safe and lawful to do so.</li>
+        <li>On both screens, do not let the Service distract you from driving.</li>
+    </ul>
+
+    <h3>6. Data sources and licences</h3>
+    <p>Data in the Service comes from the sources below. The rights in each remain with its original provider, and we do not guarantee its timeliness, completeness or accuracy.</p>
+
+    <h4>Speed camera locations</h4>
+    <ul>
+        <li><strong>Source:</strong> Ministry of the Interior (od.moi.gov.tw).</li>
+        <li><strong>Licence:</strong> Open Government Data License, Version 1.0. Details: <a href="https://data.gov.tw/licenses" target="_blank">https://data.gov.tw/licenses</a>.</li>
+    </ul>
+
+    <h4>Live road events</h4>
+    <ul>
+        <li><strong>Source:</strong> PBS (rtr.pbs.gov.tw).</li>
+    </ul>
+
+    <h4>Ground elevation</h4>
+    <p>The ground elevation of route lines is sampled and adapted from the Ministry of the Interior's 2024 20-metre grid Digital Terrain Model (DTM) of Taiwan, in accordance with the Open Government Data License. Attribution:</p>
+    <pre class="attribution">地政司 2024 2024年版全臺灣20公尺網格數值地形模型DTM資料
+The Open Data is made available to the public under the Open Government Data License, User can make use of it when complying to the condition and obligation of its terms.
+Open Government Data License:https://data.gov.tw/license</pre>
+
+    <h4>Map data</h4>
+    <p>The offline map built into the app uses data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>:</p>
+    <ul>
+        <li><strong>Source:</strong> © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors.</li>
+        <li><strong>Licence:</strong> Open Database License (ODbL) 1.0, managed by the OpenStreetMap Foundation (OSMF).</li>
+        <li><strong>Details:</strong> <a href="https://www.openstreetmap.org/copyright" target="_blank">https://www.openstreetmap.org/copyright</a> and <a href="https://opendatacommons.org/licenses/odbl/" target="_blank">https://opendatacommons.org/licenses/odbl/</a>.</li>
+    </ul>
+
+    <h3>7. Third-party services and advertising</h3>
+    <p>The Service uses third-party services, including ads (Google AdMob), usage analytics and crash reporting (Firebase), and a road-matching service (Mapbox) that decides which road you are on. We do not control these services and are not responsible for their content, availability or accuracy. They may collect data under their own terms. What is collected, why, and who receives it are described in our Privacy Policy: <a href="https://lets-chitou.github.io/PrivacyPolicy/">https://lets-chitou.github.io/PrivacyPolicy/</a>. If you click an ad or use a third party's product or service, you are responsible for reading and understanding that party's terms, and the third party, not Lets.chitou, is responsible for its products and services.</p>
+
+    <h3>8. Privacy</h3>
+    <p>The Service has no accounts and does not ask you to type in personal information. How we handle location and other data is set out in our Privacy Policy (<a href="https://lets-chitou.github.io/PrivacyPolicy/">https://lets-chitou.github.io/PrivacyPolicy/</a>), which forms part of these Terms. We do not guarantee that data you transmit over the internet cannot be intercepted by others. We are not responsible for information you give to third parties, which is not covered by our Privacy Policy.</p>
+
+    <h3>9. Content and intellectual property</h3>
+    <p>All text, graphics, user interface, trademarks, logos, sounds, artwork, photos and computer code in the Service (the "Content"), including their design, structure, selection, coordination, expression and layout, are owned, controlled or licensed by Lets.chitou and protected by copyright, patent, trademark and other intellectual property and unfair-competition laws. Using the Service gives you no ownership of any of it. Data in section 6 remains under the rights and licences of its original providers. Without our prior written consent you may not reverse engineer, decompile or disassemble the Service, or extract, copy or distribute its Content.</p>
+
+    <h3>10. Changes to the Service</h3>
+    <p>We may from time to time provide bug fixes, updates, upgrades and other changes to the Service (together, "Updates"), which may be installed without further notice or consent. If you do not want Updates, your remedy is to stop using the Service. We are not liable to you for any modification, suspension or termination of the Service, and these Terms apply to the Service as changed.</p>
+
+    <h3>11. Prohibited conduct</h3>
+    <p>When using the Service you agree <strong>not</strong> to:</p>
+    <ul>
+        <li>(a) violate any local, national, foreign or international law, regulation, rule, order or treaty;</li>
+        <li>(b) stalk, harass or harm others;</li>
+        <li>(c) impersonate any person or entity, or misrepresent your relationship with one;</li>
+        <li>(d) interfere with or disrupt the Service or the servers and networks connected to it;</li>
+        <li>(e) use data mining, robots or similar data gathering or extraction methods in connection with the Service;</li>
+        <li>(f) try to gain unauthorised access to, or monitor, any part of the Service or any connected system or network by hacking or any other means;</li>
+        <li>(g) interfere with other people's normal use of the Service or the internet;</li>
+        <li>(h) use any version of the Service that is not designated commercial for commercial purposes;</li>
+        <li>(i) copy, sell or exploit the Service; or</li>
+        <li>(j) misuse the Service.</li>
+    </ul>
+
+    <h3>12. Disclaimer of warranties</h3>
+    <p>The Service and all materials, information and content in or linked from it are provided "as is", without warranty of any kind, express or implied, including warranties of performance, merchantability, fitness for a particular purpose, accuracy, omissions, completeness and timeliness; that access to any part of the Service will be uninterrupted, secure, complete or error-free; that defects will be corrected; that the Service or the servers that provide it are free of harmful components such as viruses; and for any content or software modified in any way by anyone other than Lets.chitou without express approval. By using the Service you acknowledge that human and machine errors, delays, interruptions and losses may occur, and that the Service may not meet requirements not expressly set out in the agreement between you and Lets.chitou. Sections 3 to 5 apply in addition to this section.</p>
+
+    <h3>13. Limitation of liability</h3>
+    <p>To the fullest extent permitted by law, you expressly understand and agree that Lets.chitou is not liable to you for any loss, damage (whether direct, indirect, actual, incidental, special, punitive, consequential or otherwise), cost, expense, liability or fine arising out of or relating to:</p>
+    <ul>
+        <li>(a) your use of the Service;</li>
+        <li>(b) any corruption or loss of data;</li>
+        <li>(c) any inability to use the Service, including any interruption, suspension or withdrawal of it;</li>
+        <li>(d) any missed alert, false alert, traffic violation, fine, penalty or accident; or</li>
+        <li>(e) any decision you make or action you take based on the availability or content of the Service,</li>
+    </ul>
+    <p>even if Lets.chitou has been told that such loss or damage might occur.</p>
+
+    <h3>14. Indemnification</h3>
+    <p>You agree to indemnify and hold harmless Lets.chitou and its affiliates, officers, directors, employees, agents, licensors, suppliers and any third party providing information to the Service from any claims, demands, damages, costs and liabilities (including reasonable attorneys' fees) brought by a third party arising from your acts or omissions in using the Service.</p>
+
+    <h3>15. Legal disclosure</h3>
+    <p>If Lets.chitou determines it is necessary, it may disclose information it holds in order to: (1) comply with legal process; (2) cooperate with any investigation or complaint about your use of the Service; (3) enforce these Terms; or (4) protect the rights, property or personal safety of Lets.chitou, its staff, users of the Service and the public. Lets.chitou may also disclose information it believes is required or permitted by applicable law, regulation, legal process or government request. Our Privacy Policy describes the data we hold.</p>
+
+    <h3>16. Termination</h3>
+    <p>You may stop using the Service at any time by uninstalling the app. You agree that Lets.chitou may, at its discretion and without prior notice, end or block your use of the Service if we determine you have violated these Terms or for other reasons, including: (1) a request from law enforcement or another government agency; (2) discontinuation or material modification of the Service; or (3) unexpected technical problems.</p>
+    <p>After termination, the restrictions on the Service's Content, the disclaimers, the indemnity and the limitation of liability continue to apply. If you are dissatisfied with the Service, your sole remedy is to stop using it.</p>
+    <p>If Lets.chitou takes legal action against you for violating these Terms, it is entitled to recover (and you agree to pay) all reasonable attorneys' fees and costs of the action, in addition to any injunctive or equitable relief. You agree Lets.chitou is not liable to you or any third party for terminating your use of the Service.</p>
+
+    <h3>17. Changes to these Terms</h3>
+    <p>Lets.chitou may change, modify, update, add to or remove parts of these Terms, our Privacy Policy and other documents relating to the Service at any time at its discretion. Please check them regularly. If you do not accept the changed terms, stop using the Service, which is your sole remedy. Continuing to use the Service after a change is posted means you accept it. The date at the top of each document is its effective date.</p>
+
+    <h3>18. Entire agreement and general terms</h3>
+    <p>These Terms and the other Lets.chitou documents expressly referred to in them (including the Privacy Policy) are the entire agreement between you and Lets.chitou about the Service and replace any earlier oral or written communication, statement or agreement. Lets.chitou may assign these Terms to any subsidiary or affiliate, or as part of a sale, merger or other transfer of assets to another entity. You may not assign this agreement. Failure by Lets.chitou to exercise or enforce any right or provision of these Terms is not a waiver of it. If a court of competent jurisdiction finds any provision invalid, the parties agree the court should give effect to the parties' intent in that provision, and the remaining provisions stay in full force.</p>
+
+    <h3>19. Contact</h3>
+    <p>Email: <a href="mailto:lets.chitou@gmail.com">lets.chitou@gmail.com</a></p>
+
+</section>
+
+<section id="zh_terms" lang="zh-Hant">
+
     <h2>使用條款與條件</h2>
-    <h5>最後更新日期：2026年9月27日</h5>
+    <h5>最後更新日期：2026年12月19日</h5>
 
-    <p>本使用條款與條件（以下簡稱「本條款」）構成您與 <strong>lets.chitou@gmail.com</strong>（代表其自身及其關聯公司，以下簡稱「Lets.chitou
-        ）之間的法律協議，並規範您對 Lets.chitou 服務的使用，包括但不限於網站、裝置雲端、應用程式或其他
-        Lets.chitou 提供的服務（分別及統稱為「本服務」）。使用本服務、發布資訊及訪問本服務均須遵守本條款，因此在開始使用本服務前請仔細閱讀。Lets.chitou
-        保留隨時根據其裁量，因您未能遵守本服務界面上發布的條款和政策（包括本條款）或出於任何原因，限制或終止您訪問本服務，或終止、暫停您的註冊之權利。</p>
+    <p>本使用條款與條件（以下簡稱「本條款」）是您與 <strong>lets.chitou@gmail.com</strong>（以下簡稱「Lets.chitou」「我們」）之間的協議，規範您對測速提醒與路況警示 App「測速寶島」（SpeedCam Dashboard）及相關服務（統稱「本服務」）的使用。開始使用前請先詳閱。</p>
 
-    <p>以任何方式訪問和使用本服務，即表示您同意受本條款的約束。如果您不同意所有條款，請勿以任何方式使用本服務。</p>
+    <h3>1. 接受條款</h3>
+    <p>以任何方式訪問或使用本服務，即表示您同意受本條款約束。如果您不同意，請勿使用本服務。本服務沒有帳號、註冊或登入，因此使用本服務即視為接受本條款。</p>
 
-    <h3>用戶資訊</h3>
-    <p>為了使用本服務的某些部分，您將被要求提供個人資訊。我們的隱私權政策（網址為 <a
-            href="https://lets-chitou.github.io/PrivacyPolicy/">https://lets-chitou.github.io/PrivacyPolicy/</a>）規範了我們對您個人資訊的使用。我們的隱私權政策詳細說明了我們收集的個人資訊類型、使用方式、在何種情況下及出於何種原因可能將其傳遞給任何第三方，以及與我們使用和/或處理您的個人資訊及您相關權利的其他相關資訊。您完全負責維護您帳戶資訊（包括密碼）的機密性，並對因向任何第三方披露帳戶資訊而導致的未經授權訪問您帳戶的任何後果負責。您同意立即通知
-        Lets.chitou 任何未經授權使用您帳戶或密碼的情況，或任何其他違反安全性的行為。對於 Lets.chitou
-        或本服務的任何其他用戶或訪問者，因他人使用您的用戶名、密碼或帳戶而遭受的損失，您可能需承擔責任。</p>
+    <h3>2. 服務內容</h3>
+    <p>本服務依您的精確位置，以語音與畫面提醒前方的測速照相、區間測速、科技執法與即時路況事件，並提供手機懸浮測速表與 Android Auto 車機地圖畫面。本服務只是給駕駛人的輔助工具。</p>
 
-    <p>未經許可，您絕不得使用他人的帳戶。創建帳戶時，您必須提供準確且完整的資訊。您同意不徵求、收集或使用他人的登錄憑據。我們禁止為除您自己以外的任何人創建帳戶，且您同意不為他人創建帳戶。您在註冊時及所有其他時間向我們提供的所有資訊均為真實、準確、最新且完整的。您同意根據需要更新您的資訊，以保持其真實性和準確性。
-    </p>
-
-    <p>對於因您未能遵守這些義務而產生的任何損失或損害，Lets.chitou 不承擔且不會承擔任何責任。</p>
-
-    <h3>規範您使用本服務的其他文件</h3>
-    <p>除本條款外，您對本服務的使用還受以下文件的規範：</p>
-
+    <h3>3. 行車安全</h3>
     <ul>
-        <li>
-            <p>(a) Lets.chitou 的隱私權政策，網址為 <a
-                    href="https://lets-chitou.github.io/PrivacyPolicy/">https://lets-chitou.github.io/PrivacyPolicy/</a>。Lets.chitou
-                已採取安全措施，以防止 Lets.chitou 控制下的資訊丟失、誤用和更改。</p>
-            <p>儘管 Lets.chitou 已採取措施確保您的個人資訊僅按照我們的隱私權政策交付和披露，但 Lets.chitou
-                並不保證您提供的個人資訊不會被他人截獲和解密。</p>
-            <p>對於您向第三方提供的任何資訊，Lets.chitou 不承擔任何責任，且該資訊不受 Lets.chitou
-                隱私權政策的約束。您承擔與通過本服務向第三方提供任何資訊（包括個人身份資訊）相關的所有隱私、安全和其他風險。有關向第三方提供資訊相關的隱私保護說明，您應參閱該第三方提供的隱私權政策（如有）。</p>
-        </li>
-        <!-- <li>
-            <p>(b) Lets.chitou 的 Cookie 政策，網址為 <a
-                    href="https://lets-chitou.github.io/cookies-policy/">https://lets-chitou.github.io/cookies-policy/</a>。我們的
-                Cookie
-                政策規範了我們在服務中對 Cookie 及類似技術的使用。</p>
-        </li> -->
+        <li>您必須隨時遵守實際的道路標誌、交通號誌、速限與交通法規。本服務顯示或播報的內容不能取代它們。</li>
+        <li>安全駕駛由您自行負責。行駛中請勿操作或注視手機，請於出發前設定好，或請乘客代為操作。</li>
+        <li>本服務不會免除或減輕您在速限內行駛的義務。沒有收到提醒不代表可以超速，因此被開罰、記點或處分，我們不負責。</li>
     </ul>
-    <!-- <p>通過訪問和使用我們的服務，您同意受本條款中包含的條款和條件約束，同意我們按照隱私權政策處理您的個人資訊，並同意我們按照 Cookie 政策使用 Cookie。</p>
-    <p>如果您不同意我們的隱私權政策和/或 Cookie 政策，則不應使用我們的服務。</p> -->
 
-    <h3>條款及其他文件的修訂</h3>
-    <p>Lets.chitou 可隨時自行裁量更改、修改、更新、增加或刪除本條款、我們的隱私權政策、Cookie
-        政策以及與服務相關的任何其他文件的部分內容。請定期檢查這些條款的變動。如果您不接受修改後的條款，請停止使用本服務，您唯一的補救措施即為停止使用。您在任何修改發布後繼續使用本服務，即表示您接受這些修改。</p>
-    <p>本條款或任何其他文件（內容包括隱私權政策和 Cookie 政策）的最後修訂日期標註在該文件的頂部，並被稱為該文件的「生效日期」。</p>
-
-    <h3>服務變更</h3>
-    <p>Lets.chitou
-        可能會不時對本服務提供錯誤修復、更新、升級及其他修改（統稱為「更新」）。這些更新可能會在未提供額外通知或獲得額外同意的情況下自動安裝。您同意這些自動更新。如果您不想要此類更新，您的補救措施是停止使用本服務。Lets.chitou
-        不對本服務的任何修改、暫停或終止向您承擔責任。如果 Lets.chitou 做出此類變更，本條款將適用於新服務以及對現有服務的任何變更。</p>
-
-    <h3>內容</h3>
-    <p>本服務中包含的所有文本、圖形、用戶或視覺界面、商標、標誌、音樂、聲音、藝術作品、照片及電腦代碼（統稱為「內容」），包括但不限於該等內容的設計、結構、選擇、協調、表達及佈局，均由 Lets.chitou
-        擁有、控制或授權使用。所有此類內容均受版權法、專利法、商標法以及各種其他知識產權法和反不正當競爭法的保護。您不會因使用本服務而獲得 Lets.chitou
-        所擁有的任何版權、專利、商業秘密、商標或任何其他知識產權的所有權。未經我們事先書面同意，您不得對服務的任何部分進行逆向工程、反編譯或反彙編，亦不得提取、複製或分發服務中包含的內容。
-    </p>
-
-    <h3>資料來源與授權</h3>
-    <p>本服務所使用之部分資料（包括但不限於警政相關數據、治安資訊等）係引用自「政府資料開放平台」（<a href="https://data.gov.tw/"
-            target="_blank">https://data.gov.tw/</a>）之開放資料。相關資料之標示如下：</p>
+    <h3>4. 資料準確度與漏報、誤報</h3>
     <ul>
-        <li><strong>資料來源：</strong> 內政部警政署及各地方機關。</li>
-        <li><strong>授權條款：</strong> 本資料係依據「政府資料開放授權條款 - 第 1.0 版」發布。</li>
-        <li><strong>條款詳細內容：</strong> 請參閱 <a href="https://data.gov.tw/licenses" target="_blank">https://data.gov.tw/licenses</a>。</li>
+        <li>測速照相與區間的位置來自政府開放資料，並內建於 App 中，可能有誤、過期或不完整，也可能與路上實際執法的情形不同。資料版本顯示在側選單底部。</li>
+        <li>即時路況事件下載自第三方來源，可能延遲、缺漏或有誤。</li>
+        <li>本服務仰賴 GPS 等定位訊號，以及「您在哪一條路上」「在高架或平面道路」「行進方向」等判定，這些都可能出錯。App 可能漏報（該提醒而未提醒）、誤報（無執法點卻提醒），或在不正確的時間與地點提醒。</li>
+        <li>我們不保證本服務準確、完整、即時或不中斷。因漏報、誤報，或依賴、依照本服務內容行事而產生的任何損失，我們不負責。法律上不能排除的權利不受影響。</li>
     </ul>
-    <p>本服務對上述資料不保證其即時性、完整性或準確性，資料之使用與解讀由用戶自行負責。本服務所引用之政府資料，其權利仍歸屬於原提供機關所有。</p>
+
+    <h3>5. Android Auto 與懸浮視窗</h3>
+    <ul>
+        <li>在 Android Auto 上，本服務把畫面顯示在車機螢幕，並受 Android Auto 與您車輛的顯示限制、行車限制與規範約束。車機畫面可能延遲、中斷或無法使用。</li>
+        <li>懸浮測速表會顯示在其他 App 上方，需要「顯示在其他應用程式上層」權限，您可隨時到系統設定關閉。它可能遮住其他畫面或影響其他 App 的操作。請只在安全且合法的情況下使用。</li>
+        <li>無論在手機或車機畫面，請勿讓本服務使您分心而影響駕駛。</li>
+    </ul>
+
+    <h3>6. 資料來源與授權</h3>
+    <p>本服務的資料來自以下來源，各資料的權利仍歸原提供者所有，我們不保證其即時性、完整性或準確性。</p>
+
+    <h4>測速執法點</h4>
+    <ul>
+        <li><strong>資料來源：</strong> 內政部（od.moi.gov.tw）。</li>
+        <li><strong>授權條款：</strong> 「政府資料開放授權條款 - 第 1.0 版」。詳見 <a href="https://data.gov.tw/licenses" target="_blank">https://data.gov.tw/licenses</a>。</li>
+    </ul>
+
+    <h4>即時路況</h4>
+    <ul>
+        <li><strong>資料來源：</strong> PBS（rtr.pbs.gov.tw）。</li>
+    </ul>
+
+    <h4>地面高程</h4>
+    <p>路線線形的地面高程，是從內政部「2024年版全臺灣20公尺網格數值地形模型DTM資料」取樣、改作而來，依政府資料開放授權條款利用。顯名聲明：</p>
+    <pre class="attribution">地政司 2024 2024年版全臺灣20公尺網格數值地形模型DTM資料
+此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
+政府資料開放授權條款：https://data.gov.tw/license</pre>
 
     <h4>地圖資料</h4>
-    <p>本服務之離線地圖圖資係取自 <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>，相關標示如下：</p>
+    <p>本服務內建的離線地圖圖資取自 <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>：</p>
     <ul>
         <li><strong>資料來源：</strong> © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors。</li>
         <li><strong>授權條款：</strong> 本資料依據「開放資料庫授權條款」（Open Database License，ODbL）1.0 版提供，由 OpenStreetMap 基金會（OSMF）管理。</li>
         <li><strong>條款詳細內容：</strong> 請參閱 <a href="https://www.openstreetmap.org/copyright" target="_blank">https://www.openstreetmap.org/copyright</a> 及 <a href="https://opendatacommons.org/licenses/odbl/" target="_blank">https://opendatacommons.org/licenses/odbl/</a>。</li>
     </ul>
-    <p>本服務對上述地圖資料不保證其即時性、完整性或準確性，地圖資料之權利仍歸屬於 OpenStreetMap 貢獻者所有。</p>
 
-    <h3>禁止使用行為</h3>
+    <h3>7. 第三方服務與廣告</h3>
+    <p>本服務使用第三方服務，包括廣告（Google AdMob）、使用情形分析與當機回報（Firebase），以及判定您位於哪一條路的道路匹配服務（Mapbox）。這些服務不受我們控制，其內容、可用性與準確性我們不負責。它們可能依各自的條款收集資料。收集哪些資料、為什麼收集、傳給誰，請見我們的隱私權政策：<a href="https://lets-chitou.github.io/PrivacyPolicy/">https://lets-chitou.github.io/PrivacyPolicy/</a>。您若點擊廣告或使用第三方的產品或服務，有責任查看並理解該第三方的條款，並由該第三方而非 Lets.chitou 對其產品或服務負責。</p>
+
+    <h3>8. 隱私</h3>
+    <p>本服務沒有帳號，也不要求您輸入個人資訊。我們如何處理位置與其他資料，規定於隱私權政策（<a href="https://lets-chitou.github.io/PrivacyPolicy/">https://lets-chitou.github.io/PrivacyPolicy/</a>），該政策屬於本條款的一部分。我們不保證您經由網際網路傳輸的資料不會被他人截獲。對於您向第三方提供的資訊，我們不負責，且該資訊不受我們的隱私權政策約束。</p>
+
+    <h3>9. 內容與智慧財產</h3>
+    <p>本服務中包含的所有文本、圖形、使用者介面、商標、標誌、聲音、藝術作品、照片及電腦代碼（統稱為「內容」），包括該等內容的設計、結構、選擇、協調、表達及佈局，均由 Lets.chitou 擁有、控制或授權使用，並受著作權法、專利法、商標法及其他智慧財產權與公平交易相關法律的保護。您不會因使用本服務而取得其任何所有權。第 6 節的資料仍依原提供者的權利與授權條款處理。未經我們事先書面同意，您不得對本服務進行逆向工程、反編譯或反彙編，亦不得提取、複製或分發服務中的內容。</p>
+
+    <h3>10. 服務變更</h3>
+    <p>Lets.chitou 可能不時對本服務提供錯誤修復、更新、升級及其他修改（統稱「更新」），這些更新可能在未另行通知或取得同意的情況下安裝。如果您不想要更新，您的補救措施是停止使用本服務。Lets.chitou 不對本服務的任何修改、暫停或終止向您承擔責任，本條款適用於變更後的服務。</p>
+
+    <h3>11. 禁止使用行為</h3>
     <p>在使用本服務時，您同意<strong>不</strong>從事以下行為：</p>
     <ul>
-        <li>(a) 違反任何當地、州、國家、外國或國際管轄範圍內的法規、條例、規則、命令、條約或其他法律</li>
-        <li>(b) 跟蹤、騷擾或傷害他人，包括但不限於濫用本服務提供的任何違規標記或舉報機制</li>
+        <li>(a) 違反任何當地、國家、外國或國際的法規、條例、規則、命令或條約</li>
+        <li>(b) 跟蹤、騷擾或傷害他人</li>
         <li>(c) 冒充任何個人或實體，或以其他方式誤導您與某人或某實體的關係</li>
         <li>(d) 干擾或破壞本服務或與本服務連接的伺服器或網路</li>
-        <li>(e) 在與本服務相關的情況下使用任何數據挖掘、機器人或類似的數據收集或提取方法</li>
-        <li>(f) 試圖通過駭客攻擊、密碼挖掘或任何其他方式，未經授權訪問或監控本服務的任何部分，或與本服務連接的任何其他帳戶、電腦系統或網路</li>
-        <li>(g) 採取任何其他行動干擾其他用戶對本服務或互聯網的正常使用</li>
+        <li>(e) 在與本服務相關的情況下使用任何數據挖掘、機器人或類似的資料收集或提取方法</li>
+        <li>(f) 試圖通過駭客攻擊或任何其他方式，未經授權訪問或監控本服務的任何部分，或與本服務連接的任何系統或網路</li>
+        <li>(g) 干擾其他人對本服務或網際網路的正常使用</li>
         <li>(h) 將任何未指定為商業版本的服務用於商業目的</li>
         <li>(i) 複製、銷售或利用本服務</li>
         <li>(j) 濫用本服務</li>
     </ul>
 
-    <h3>如果您未滿 18 歲，請勿向我們提交任何關於您自己或以下任何其他人的個人資訊：</h3>
-    <ul>
-        <li>(a) 未滿 18 歲；或</li>
-        <li>(b) 18 歲或以上，但您尚未獲得其事先書面同意向我們提交其個人資訊。</li>
-    </ul>
+    <h3>12. 免責聲明</h3>
+    <p>本服務及所有材料、資訊與內容（含從本服務連結的內容）均按「現狀」提供，不附帶任何形式的明示或暗示保證，包括但不限於：性能、適售性、特定用途適用性、準確性、遺漏、完整性和延遲的保證；訪問本服務任何部分將不間斷、安全、完整或無錯誤的保證；缺陷將被修復的保證；本服務或提供本服務的伺服器不含病毒等有害成分的保證；以及對於經由 Lets.chitou 以外之人未經明確批准而以任何方式修改的任何內容或軟體的保證。使用本服務，即表示您承認可能存在人為和機器錯誤、延遲、中斷和損失，且本服務可能無法滿足您與 Lets.chitou 的協議中未明確規定的要求。第 3 至 5 節與本節一併適用。</p>
 
-    <h3>第三方網站與服務連結</h3>
-    <p>為了向您提供全面且有用的資源，本服務可能包含指向第三方網站、應用程式或服務（「第三方服務」）的連結，這些連結不受 Lets.chitou 控制。Lets.chitou
-        不對第三方服務的內容、任何連結網站提供的產品或連結網站中包含的任何變更或更新負責。Lets.chitou
-        向您提供這些連結僅為方便起見，包含任何連結並不代表 Lets.chitou 認可、保證或對該第三方網站上的內容或產品承擔任何責任。</p>
-    <p>在使用本服務的過程中，您可能會了解到由第三方而非 Lets.chitou
-        提供的服務、產品、優惠和促銷。如果您決定使用第三方服務或產品，您有責任查看並理解規範該等服務或產品的條款和條件。您同意，應由第三方而非 Lets.chitou 對第三方服務或產品的履行負責。
-    </p>
-
-    <h3>免責聲明</h3>
-    <p>本服務及所有材料、資訊、發布內容、觀點或從本服務連結的內容均按「現狀」提供，不附帶任何形式的明示或暗示保證，包括但不限於：性能、適售性、特定用途適用性、準確性、遺漏、完整性和延遲的保證；訪問本服務任何部分將是不間斷、安全、完整或無錯誤的保證；缺陷將被修復的保證；本服務或提供本服務的伺服器不含任何有害成分（包括但不限於病毒）的保證；以及對於經由
-        Lets.chitou
-        以外之人未經明確批准而以任何方式修改的任何內容或軟體的保證。通過訪問或使用本服務，您承認可能存在人為和機器錯誤、延遲、中斷和損失，包括與服務內容和軟體相關的數據疏忽丟失或媒體損壞；且本服務及其引用產品可能無法滿足您在與
-        Lets.chitou 之間的協議中未明確規定的要求。</p>
-
-    <h3>責任限制</h3>
-    <p>您明確理解並同意，Lets.chitou 對於因以下原因產生或與之相關的任何損失、損害（無論是直接、間接、實際、附帶、特殊、懲罰性、後果性或其他）、成本、費用、責任或罰款，均不對您承擔責任：
-    </p>
+    <h3>13. 責任限制</h3>
+    <p>在法律允許的最大範圍內，您明確理解並同意，Lets.chitou 對於因以下原因產生或與之相關的任何損失、損害（無論是直接、間接、實際、附帶、特殊、懲罰性、後果性或其他）、成本、費用、責任或罰款，均不對您承擔責任：</p>
     <ul>
         <li>(a) 您對本服務的使用；</li>
         <li>(b) 任何數據損壞或丟失；</li>
-        <li>(c) 任何無法使用本服務的情況，包括但不限於本服務的任何中斷、暫停或撤回；或</li>
-        <li>(d) 您根據本服務的可用性或內容所做的任何決定或採取的任何行動，即使 Lets.chitou 已被告知發生此類損失或損害的可能性。</li>
+        <li>(c) 任何無法使用本服務的情況，包括本服務的任何中斷、暫停或撤回；</li>
+        <li>(d) 任何漏報、誤報、交通違規、罰款、處分或事故；或</li>
+        <li>(e) 您根據本服務的可用性或內容所做的任何決定或採取的任何行動，</li>
     </ul>
+    <p>即使 Lets.chitou 已被告知可能發生此類損失或損害。</p>
 
-    <h3>補償</h3>
-    <p>您同意補償 Lets.chitou
-        及其關聯公司、主管、董事、員工、代理人、授權人、供應商及任何向服務提供資訊的第三方提供保護，使其免受任何及所有由第三方因您使用本服務而產生的行為或疏忽所導致的索賠、要求、損害、成本和責任（包括合理的律師費）。</p>
+    <h3>14. 補償</h3>
+    <p>您同意補償 Lets.chitou 及其關聯公司、主管、董事、員工、代理人、授權人、供應商及任何向本服務提供資訊的第三方，使其免受任何及所有由第三方因您使用本服務所產生的行為或疏忽所導致的索賠、要求、損害、成本和責任（包括合理的律師費）。</p>
 
-    <h3>使用資訊披露</h3>
-    <p>如果 Lets.chitou 認定有必要，可能會披露我們掌握的關於您的任何資訊（包括身份）、您的任何傳輸或通訊，以及您對服務的使用情況，以便：(1) 遵守法律程序；(2)
-        配合任何有關您使用服務的調查或投訴；(3) 執行本條款；(4) 回應有關此類數據侵犯他人權利的指控；或 (5) 保護 Lets.chitou、其員工及本服務訪問者或用戶（包括 Lets.chitou
-        的客戶）以及公眾的權利、財產或人身安全。</p>
-    <p>Lets.chitou 保留隨時披露其認為符合任何適用法律、法規、法律程序或政府要求的任何資訊的權利。當 Lets.chitou
-        認定適用法律要求或允許此類披露時，也可能披露您的資訊，包括出於防詐騙目的與其他公司和組織交換資訊。</p>
+    <h3>15. 依法揭露</h3>
+    <p>如果 Lets.chitou 認定有必要，可能會披露我們掌握的資訊，以便：(1) 遵守法律程序；(2) 配合任何有關您使用本服務的調查或投訴；(3) 執行本條款；或 (4) 保護 Lets.chitou、其員工、本服務使用者及公眾的權利、財產或人身安全。Lets.chitou 也保留披露其認為符合任何適用法律、法規、法律程序或政府要求的資訊的權利。我們掌握哪些資料，請見隱私權政策。</p>
 
-    <h3>終止</h3>
-    <p>您同意 Lets.chitou
-        可自行裁量且無需事先通知，終止您使用本服務和/或阻止您使用本服務，前提是我們認定您違反了本條款或可能與您使用服務相關的其他協議或文件，或其他原因包括但不限於：(1) 執法部門或其他政府機構的要求；(2)
-        您要求刪除帳戶；(3) 停止或重大修改本服務；或 (4) 意外的技術問題。</p>
-    <p>如果本協議終止，本條款中關於服務內容或材料的限制，以及聲明與保證、補償和責任限制條款在終止後仍然有效。如果您對 Lets.chitou 可能提供的服務不滿意，您唯一的補救措施是終止本協議。
-    </p>
-    <p>如果 Lets.chitou 因您違反本條款而對您採取任何法律行動，Lets.chitou
-        將有權向您追討（且您同意支付）所有合理的律師費和此類行動的成本，此外還包括授予 Lets.chitou 的任何禁令或衡平法救濟。您同意 Lets.chitou
-        不會因終止您使用本服務而對您或任何第三方承擔責任。</p>
+    <h3>16. 終止</h3>
+    <p>您可隨時解除安裝 App 以停止使用本服務。您同意 Lets.chitou 可自行裁量且無需事先通知，終止您使用本服務和/或阻止您使用本服務，前提是我們認定您違反了本條款，或其他原因，包括：(1) 執法部門或其他政府機構的要求；(2) 停止或重大修改本服務；或 (3) 意外的技術問題。</p>
+    <p>終止後，本條款中關於服務內容的限制，以及免責聲明、補償與責任限制條款仍然有效。如果您對本服務不滿意，您唯一的補救措施是停止使用。</p>
+    <p>如果 Lets.chitou 因您違反本條款而對您採取任何法律行動，Lets.chitou 將有權向您追討（且您同意支付）所有合理的律師費和此類行動的成本，此外還包括授予 Lets.chitou 的任何禁令或衡平法救濟。您同意 Lets.chitou 不會因終止您使用本服務而對您或任何第三方承擔責任。</p>
 
-    <h3>完整協議及一般條款</h3>
-    <p>本條款及本條款中明確引用的其他適用 Lets.chitou 條款，構成了您與 Lets.chitou
-        之間關於本服務的完整協議，並將取代任何先前的口頭或書面通訊、聲明或協議。Lets.chitou
-        可隨時將本條款轉讓給任何子公司、關聯公司，或作為出售、合併或其他資產轉移至另一個實體的一部分。您不得轉讓本協議。Lets.chitou
-        未能行使或執行本條款的任何權利或規定，並不構成對該權利或規定的放棄。如果具有管轄權的法院發現本條款的任何規定無效，當事人仍同意法院應努力實現規定中所反映的當事人意圖，且本條款的其他規定仍具有完全效力。</p>
+    <h3>17. 條款修訂</h3>
+    <p>Lets.chitou 可隨時自行裁量更改、修改、更新、增加或刪除本條款、我們的隱私權政策及與本服務相關的其他文件的部分內容。請定期檢查。如果您不接受修改後的條款，請停止使用本服務，這是您唯一的補救措施。在修改發布後繼續使用本服務，即表示您接受修改。各文件頂部標註的最後更新日期即為該文件的「生效日期」。</p>
+
+    <h3>18. 完整協議及一般條款</h3>
+    <p>本條款及本條款中明確引用的其他 Lets.chitou 文件（包括隱私權政策），構成您與 Lets.chitou 之間關於本服務的完整協議，並取代任何先前的口頭或書面通訊、聲明或協議。Lets.chitou 可將本條款轉讓給任何子公司、關聯公司，或作為出售、合併或其他資產轉移至另一個實體的一部分。您不得轉讓本協議。Lets.chitou 未能行使或執行本條款的任何權利或規定，並不構成對該權利或規定的放棄。如果具有管轄權的法院發現本條款的任何規定無效，當事人同意法院應努力實現該規定所反映的當事人意圖，本條款的其他規定仍具有完全效力。</p>
+
+    <h3>19. 聯絡我們</h3>
+    <p>電子郵件：<a href="mailto:lets.chitou@gmail.com">lets.chitou@gmail.com</a></p>
+
+</section>
 
 </body>
 
